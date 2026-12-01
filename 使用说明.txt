@@ -1,0 +1,8 @@
+生日回忆网站 · 完整版
+
+1. 解压整个压缩包。
+2. 双击 index.html，从第一页开始观看。
+3. 最后一页 page10.html 点击信封，看完可“从头再看一次”。
+
+GitHub Pages：根目录有 index.html 和 .nojekyll，可直接上传到仓库根目录，
+然后在 Settings → Pages 中选择 main / (root)。

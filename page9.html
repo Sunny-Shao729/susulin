@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFF0F5" />
+  <title>写给酥的长信</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #584844;
+      --pink-page: #fff0f5;
+      --font-cute: "ZCOOL KuaiLe", "Ma Shan Zheng", "KaiTi", "Microsoft YaHei", serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      background: var(--pink-page);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100%;
+      margin: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background: #fff0f5;
+      font-family: var(--font-cute);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 整张卷轴：占据大部分屏幕宽度，长度随内容自然增长 */
+    .scroll {
+      width: calc(100% - 18cm);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: #fffaf7;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(190, 139, 158, 0.05),
+        0 24px 70px rgba(175, 114, 136, 0.18);
+    }
+
+    .scroll-art {
+      display: block;
+      flex: 0 0 auto;
+      width: 100%;
+      height: auto;
+      user-select: none;
+      -webkit-user-drag: none;
+      pointer-events: none;
+    }
+
+    .scroll-art--top {
+      border-radius: 24px 24px 0 0;
+    }
+
+    .scroll-art--bottom {
+      border-radius: 0 0 24px 24px;
+    }
+
+    /* 中间的白纸区域 */
+    .letter-paper {
+      position: relative;
+      width: 100%;
+      padding:
+        clamp(38px, 7vh, 80px)
+        clamp(54px, 7.5vw, 104px)
+        clamp(50px, 8vh, 90px);
+      background:
+        radial-gradient(ellipse at 22% 0%, rgba(255, 248, 244, 0.95), transparent 56%),
+        linear-gradient(180deg, #fffdfb 0%, #fff8f4 52%, #fffaf6 100%);
+      box-shadow:
+        inset 22px 0 28px -30px rgba(90, 69, 75, 0.22),
+        inset -22px 0 28px -30px rgba(90, 69, 75, 0.22);
+    }
+
+    .side-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      z-index: 1;
+      width: clamp(30px, 4.2vw, 58px);
+      pointer-events: none;
+      opacity: 0.9;
+      background-repeat: repeat-y;
+      background-size: 100% auto;
+      background-position: center top;
+    }
+
+    .side-divider--left {
+      left: clamp(8px, 1vw, 16px);
+      background-image: url("line-left.png");
+    }
+
+    .side-divider--right {
+      right: clamp(8px, 1vw, 16px);
+      background-image: url("line-right.png");
+    }
+
+    .letter-inner {
+      position: relative;
+      z-index: 2;
+      width: min(760px, 100%);
+      margin: 0 auto;
+      color: var(--ink);
+      font-family: var(--font-cute);
+      font-size: clamp(18px, 1.45vw, 22px);
+      line-height: 1.95;
+      letter-spacing: 0.015em;
+      text-align: justify;
+      text-justify: inter-ideograph;
+    }
+
+    .letter-inner p {
+      margin: 0 0 1.2em;
+      text-indent: 2em;
+    }
+
+    .salutation {
+      text-indent: 0 !important;
+      margin-bottom: 1.25em !important;
+    }
+
+    .signature {
+      text-indent: 0 !important;
+      margin: 1.9em 0 0 !important;
+      padding-right: 0.5em;
+      text-align: right;
+      letter-spacing: 0.12em;
+    }
+
+    .letter-end {
+      margin: 1.8em 0 0;
+      padding: 0.2em 0 0.5em;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition:
+        opacity 0.85s ease,
+        transform 0.85s ease,
+        visibility 0s linear 0.85s;
+    }
+
+    .letter-end.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+      transition:
+        opacity 0.85s ease,
+        transform 0.85s ease;
+    }
+
+    .star-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      padding: 0.75em 1.2em;
+      border: 1.5px solid rgba(255, 255, 255, 0.94);
+      border-radius: 999px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #f7b6ce 0%, #ed8cb1 48%, #e6769f 100%);
+      box-shadow:
+        0 5px 0 rgba(255, 255, 255, 0.28),
+        0 14px 30px rgba(209, 111, 146, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      font-family: var(--font-cute);
+      font-size: clamp(16px, 1.25vw, 19px);
+      line-height: 1.45;
+      letter-spacing: 0.025em;
+      text-align: center;
+      text-decoration: none;
+      white-space: nowrap;
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .star-btn:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 7px 0 rgba(255, 255, 255, 0.28),
+        0 18px 34px rgba(209, 111, 146, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.76);
+    }
+
+    .star-btn:active {
+      transform: translateY(1px);
+    }
+
+    .star-btn:focus-visible {
+      outline: 2px dashed #c8668c;
+      outline-offset: 4px;
+    }
+
+    /* 信纸两边的飘落花瓣 */
+    .petal-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 6;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .petal {
+      position: absolute;
+      top: -8vh;
+      left: var(--x);
+      width: var(--w);
+      height: var(--h);
+      border-radius: 66% 34% 58% 42% / 58% 48% 52% 42%;
+      background: var(--petal-color);
+      box-shadow:
+        0 0 5px rgba(255, 255, 255, 0.55),
+        0 2px 8px rgba(210, 133, 158, 0.13);
+      opacity: 0;
+      transform-origin: 50% 50%;
+      animation: petalFall var(--dur) linear var(--delay) infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes petalFall {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+        opacity: 0;
+      }
+      8% {
+        opacity: 0.92;
+      }
+      82% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translate3d(var(--drift), 112vh, 0) rotate(var(--turn));
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .scroll {
+        width: calc(100% - 48px);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .scroll {
+        width: calc(100% - 32px);
+        border-radius: 18px;
+      }
+
+      .scroll-art--top {
+        border-radius: 18px 18px 0 0;
+      }
+
+      .scroll-art--bottom {
+        border-radius: 0 0 18px 18px;
+      }
+
+      .letter-paper {
+        padding:
+          clamp(30px, 5vh, 50px)
+          50px
+          clamp(44px, 6vh, 64px);
+      }
+
+      .letter-inner {
+        font-size: clamp(17px, 4.4vw, 19px);
+        line-height: 1.9;
+      }
+
+      .letter-inner p {
+        margin-bottom: 1.08em;
+      }
+
+      .star-btn {
+        font-size: 16px;
+        padding: 0.72em 1em;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .letter-inner {
+        font-size: 16px;
+      }
+
+      .letter-end {
+        margin-top: 1.4em;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .letter-end,
+      .star-btn {
+        transition-duration: 0.01s;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll">
+    <img class="scroll-art scroll-art--top" src="shang.png" alt="生日卷轴顶部图案" draggable="false" />
+
+    <div class="letter-paper">
+      <div class="side-divider side-divider--left" aria-hidden="true"></div>
+      <div class="side-divider side-divider--right" aria-hidden="true"></div>
+
+      <div class="letter-inner">
+        <p class="salutation">亲爱的可爱的善良的温柔的美丽的大方的全宇宙独一无二的酥：</p>
+
+        <p>生日快乐！！以后要开开心心哒，身体要越来越好，所有的病痛都要远离我们乖宝呀！(๑•ᴗ•๑)♡</p>
+
+        <p>好啦，开始读了，有想起我的声音吗？虽然很久没有听到我的声音了，但不可以忘掉哦！一辈子都不可以，不管你以后和谁在一起都要永远记得我哦！嘿嘿，是有那么一点儿霸道了啦。只是想让你记我更久一点儿啦，其实你忘掉也好，那说明你已经走向更好更新的生活啦（假的）。</p>
+
+        <p>这个卷轴很早就买下了，但我着实没想到是在这样的关系下写给你的，有点儿令人唏嘘。人算不如天算吧，但当时和现如今的心情都是一样的。总之，只要你好好的就好了。我都从来不知道我还有这样的“大爱”，什么只要你幸福快乐就好，但现如今我是真的这样想的，只要你好好好的就好。希望你身体健康，平安顺遂，希望你所愿皆成真。</p>
+
+        <p>我是一个对任何已经过去的生活都不想再回去的一个人，但是竟然会想要回到去年见你那几天，真的好回味，好幸福，可以排进我目前为止人生前三幸福时刻了。这一切都是你带给我的，改变也是你带给我的。所以爱上你，难以忘记你，放不下忘不掉你是太过太过正常的事情了。你总是有这样的能力，你太好了，想想以后你也会对别人这么好吧，可恶，说不得这些，恨了！！</p>
+
+        <p>好吧，换本了，那个好短一个，才写了一点儿就到底了，我应该买起来纸页数加长版，哈哈，我会把这些拍给你看的，还蛮好看的。这会儿有点儿冷冷的，感觉手不会写字了。说起来，做这个礼物真的是那天在想送你什么，就想到了之前收藏的这个，我甚至当时都不知道是什么，就听到说给朋友准备了一个特别厉害的礼物，我：OK，点个赞先。然后那天想起来了去收藏看了一眼，确实有创意！很喜欢！！</p>
+
+        <p>弄这个最开始可麻烦，因为攻略什么的都是用codex下载gpt什么的，我根本上不去，搞了两天，可以说是白努力。然后我就找了别的做法，但还好效果还可以，希望你喜欢。本来小说那里还想也弄个《默读》的，但我不太了解这本，加上你太了解这本，本来想弄个关于原文的解读来的，后来怕弄不好，索性把精力放在一本上，也能弄得更好点，希望你会喜欢！本来还要找你喜欢的书弄个大书柜来着，结果封面太难找，根本找不到，又放弃！！空有一番想法了属于是，总之希望你喜欢。（不喜欢也别说，我玻璃心 ⸝⸝ʚ̴̶̷̆ ̯ʚ̴̶̷̆⸝⸝）</p>
+
+        <p>哦对还有，我会把之前给你买的冰箱贴贴，吧唧什么的寄给你家，应该就这几天叭，不要讲什么破费，真的会伤心的，不要讲这样的话嘛，就当最后一次了，好啦！其实讲到这里还是会难受，不要讲了。总之，希望你开心幸福健康，以后和别人相处，多在乎自己一点儿，对自己更好好啦！不要像和我相处时受这么多委屈了，好好对待自己。有太多的话想要说，有太多的事想做，真的是。</p>
+
+        <p>诶，刚才都忘了说我准备这个礼物时可开心，一想到是给你的，心情就超好。前两天我们说的时候不是还说，我感觉做这种很费时间的礼物，特别幸福，因为有人可以挂念，哦我好像没说，我怕你猜到了哈哈哈哈，但真的超开心的，想到你就开心，一想到这个东西是在给你做就是为了让你开心一下就觉得好幸福，而且也希望这个东西能稍微冲淡一点你对于十到十二月的不好回忆，确实很难受在几乎相同的时间点让你经历这样的事情，很难受，希望这个东西能你不一点点的，我让你伤心让你难过，我也很多事情都没做好，但还是希望能带给你一些快乐，一些美好的回忆。</p>
+
+        <p>希望你喜欢！最后再说，生日快乐哦酥！要幸福！！要健康！！要平安！！要开心！！</p>
+
+        <p>最后的最后，不论你何时看这封信，以上永远是我想对你说的话和对你的祝福，这次的永远不只是程度副词哦。</p>
+
+        <p class="signature">林</p>
+
+        <div class="letter-end" id="letterEnd" aria-hidden="true">
+          <a class="star-btn" id="continueBtn" href="page10.html" tabindex="-1">信读完了，去最后的星空</a>
+        </div>
+      </div>
+    </div>
+
+    <img class="scroll-art scroll-art--bottom" src="di.png" alt="生日卷轴底部图案" draggable="false" />
+  </div>
+
+  <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
+
+  <script>
+    (() => {
+      const endBlock = document.getElementById("letterEnd");
+      const continueBtn = document.getElementById("continueBtn");
+
+      if (!endBlock || !continueBtn) return;
+
+      function revealEnd() {
+        if (endBlock.classList.contains("is-visible")) return;
+        endBlock.classList.add("is-visible");
+        endBlock.setAttribute("aria-hidden", "false");
+        continueBtn.tabIndex = 0;
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+              revealEnd();
+              observer.disconnect();
+            }
+          },
+          {
+            threshold: 0.35,
+            rootMargin: "0px 0px -6% 0px",
+          }
+        );
+
+        observer.observe(endBlock);
+      } else {
+        window.addEventListener(
+          "scroll",
+          () => {
+            const rect = endBlock.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.92) revealEnd();
+          },
+          { passive: true }
+        );
+      }
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const layer = document.getElementById("petalLayer");
+      if (!layer) return;
+
+      const colors = ["#ffd3e1", "#ffc4d7", "#ffe1cf", "#f8c7d9", "#ffeaf0", "#ffd8c4"];
+      const isMobile = window.innerWidth < 700;
+      const count = isMobile ? 20 : 30;
+
+      for (let i = 0; i < count; i += 1) {
+        const petal = document.createElement("span");
+        const side = Math.random() < 0.5 ? "left" : "right";
+        const x = isMobile
+          ? side === "left"
+            ? 0.2 + Math.random() * 7
+            : 92.8 + Math.random() * 7
+          : side === "left"
+            ? 0.8 + Math.random() * 21.5
+            : 77.7 + Math.random() * 21.5;
+        const width = isMobile ? 8 + Math.random() * 8 : 10 + Math.random() * 11;
+        const height = width * (0.62 + Math.random() * 0.2);
+        const duration = 9 + Math.random() * 9;
+        const delay = -Math.random() * duration;
+
+        petal.className = "petal";
+        petal.style.setProperty("--x", x.toFixed(2) + "%");
+        petal.style.setProperty("--w", width.toFixed(1) + "px");
+        petal.style.setProperty("--h", height.toFixed(1) + "px");
+        petal.style.setProperty("--petal-color", colors[i % colors.length]);
+        petal.style.setProperty("--dur", duration.toFixed(2) + "s");
+        petal.style.setProperty("--delay", delay.toFixed(2) + "s");
+        petal.style.setProperty("--drift", ((Math.random() - 0.5) * 12).toFixed(2) + "vw");
+        petal.style.setProperty("--turn", (240 + Math.random() * 520).toFixed(0) + "deg");
+        layer.appendChild(petal);
+      }
+    })();
+  </script>
+</body>
+</html>
