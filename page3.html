@@ -1162,7 +1162,7 @@
 
       <div class="bean-layer" id="beanLayer" aria-hidden="true"></div>
       <div class="player-shadow" id="playerShadow" aria-hidden="true"></div>
-      <img class="player" id="player" src="p.png" alt="接物的小人" draggable="false" />
+      <img class="player" id="player" src="playerr.png" alt="接物的小人" draggable="false" />
     </section>
 
     <div class="dialog-overlay" id="dialogOverlay" aria-hidden="true">
@@ -1449,7 +1449,7 @@
 
       async function preloadAll() {
         const [player, angel1, angel2, ...beanImages] = await Promise.all([
-          preloadImage("p.png"),
+          preloadImage("playerr.png"),
           preloadImage("a1.png"),
           preloadImage("a2.png"),
           ...BEAN_FILES.map(preloadImage),
