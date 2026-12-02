@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>专属复古唱片机 · For You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Italianno&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --paper: #fff8f7;
+      --paper-deep: #fbe8ed;
+      --pink: #f6c4d2;
+      --pink-soft: #fce4ea;
+      --rose: #c97a91;
+      --rose-deep: #a95c73;
+      --wine: #673844;
+      --gold: #c5a46b;
+      --cream: #fffaf5;
+      --shadow: rgba(144, 78, 96, 0.2);
+      --font-serif: "Cormorant Garamond", "Songti SC", "STSong", "SimSun", serif;
+      --font-hand: "Italianno", "Cormorant Garamond", cursive;
+      --cover-size: clamp(5.2rem, 7.4vw, 7rem);
+      --player-width: min(44vw, 52vh, 40rem);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      background: #f9e4ea;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      overflow-x: hidden;
+      color: var(--wine);
+      font-family: var(--font-serif);
+      background:
+        radial-gradient(ellipse at 15% 8%, rgba(255, 255, 255, 0.92), transparent 37%),
+        radial-gradient(ellipse at 84% 24%, rgba(255, 220, 231, 0.66), transparent 44%),
+        radial-gradient(ellipse at 50% 105%, rgba(247, 205, 218, 0.82), transparent 54%),
+        linear-gradient(145deg, #fffaf8 0%, #fff0f4 50%, #f8dbe4 100%);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.46;
+      background-image:
+        radial-gradient(rgba(189, 111, 133, 0.16) 0.06rem, transparent 0.07rem),
+        radial-gradient(rgba(255, 255, 255, 0.8) 0.07rem, transparent 0.08rem);
+      background-size: 1.15rem 1.15rem, 1.9rem 1.9rem;
+      background-position: 0 0, 0.55rem 0.65rem;
+      mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.75) 48%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.75) 48%, transparent 100%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 42%, transparent 36%, rgba(174, 96, 116, 0.055) 100%),
+        radial-gradient(ellipse at 18% 54%, rgba(255, 255, 255, 0.44), transparent 26%);
+    }
+
+    .lace-edge {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1.55rem;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.72;
+      background:
+        radial-gradient(circle at 0.8rem 0, transparent 0.48rem, rgba(255, 255, 255, 0.95) 0.49rem, rgba(255, 255, 255, 0.95) 0.72rem, transparent 0.73rem) repeat-x;
+      background-size: 1.6rem 1.6rem;
+    }
+
+    .floaties {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .floaties span {
+      position: absolute;
+      color: rgba(185, 101, 126, 0.24);
+      font-family: var(--font-serif);
+      line-height: 1;
+      animation: floaty 9s ease-in-out infinite;
+    }
+
+    .floaties span:nth-child(1) {
+      top: 15%;
+      left: 5%;
+      font-size: 1.5rem;
+      animation-delay: -2.5s;
+    }
+
+    .floaties span:nth-child(2) {
+      top: 43%;
+      right: 4%;
+      font-size: 2.2rem;
+      animation-delay: -5s;
+    }
+
+    .floaties span:nth-child(3) {
+      bottom: 15%;
+      left: 3%;
+      font-size: 1.1rem;
+      animation-delay: -1.5s;
+    }
+
+    .floaties span:nth-child(4) {
+      top: 7%;
+      right: 15%;
+      font-size: 0.9rem;
+      animation-delay: -7s;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-4deg); opacity: 0.5; }
+      50% { transform: translate3d(0.5rem, -0.9rem, 0) rotate(5deg); opacity: 1; }
+    }
+
+    .page {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 84rem;
+      min-height: 100svh;
+      margin: 0 auto;
+      padding: clamp(1.2rem, 2.6vh, 2rem) clamp(0.9rem, 3.2vw, 2.8rem) clamp(1.1rem, 2.2vh, 1.8rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero {
+      flex: 0 0 auto;
+      width: 100%;
+      text-align: center;
+      animation: appear 1.2s ease both;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(0.6rem); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-mark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      color: var(--rose);
+      margin-bottom: 0.2rem;
+    }
+
+    .hero-mark::before,
+    .hero-mark::after {
+      content: "";
+      display: block;
+      width: clamp(2.2rem, 6vw, 5rem);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(180, 116, 134, 0.55));
+    }
+
+    .hero-mark::after {
+      background: linear-gradient(90deg, rgba(180, 116, 134, 0.55), transparent);
+    }
+
+    .hero-mark i {
+      font-style: normal;
+      font-size: 1rem;
+      letter-spacing: 0.2em;
+      color: var(--rose-deep);
+    }
+
+    .kicker {
+      margin: 0;
+      font-family: var(--font-hand);
+      font-size: clamp(1.55rem, 3vw, 2.35rem);
+      font-weight: 400;
+      line-height: 1;
+      color: var(--rose);
+      letter-spacing: 0.035em;
+    }
+
+    h1 {
+      margin: 0.25rem 0 0.45rem;
+      font-family: var(--font-serif);
+      font-size: clamp(2.35rem, 4.7vw, 4rem);
+      font-weight: 500;
+      line-height: 1.18;
+      letter-spacing: 0.14em;
+      color: var(--wine);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .hero-sub {
+      margin: 0 auto;
+      max-width: 32rem;
+      font-size: clamp(0.78rem, 1.1vw, 0.94rem);
+      line-height: 1.7;
+      letter-spacing: 0.14em;
+      color: rgba(103, 56, 68, 0.72);
+    }
+
+    .hero-sub .tiny-heart {
+      display: inline-block;
+      margin: 0 0.45rem;
+      color: var(--rose);
+      font-size: 0.9em;
+    }
+
+    .gallery {
+      flex: 0 0 auto;
+      width: 100%;
+      margin-top: clamp(0.6rem, 1.7vh, 1.15rem);
+      animation: appear 1.3s 0.12s ease both;
+    }
+
+    .gallery-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-bottom: 0.5rem;
+      color: var(--wine);
+    }
+
+    .gallery-head h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(0.86rem, 1.3vw, 1.05rem);
+      font-weight: 600;
+      letter-spacing: 0.32em;
+    }
+
+    .gallery-head .gallery-note {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      color: rgba(144, 83, 100, 0.72);
+      text-transform: uppercase;
+    }
+
+    .gallery-ornament {
+      color: var(--rose);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+    }
+
+    .rail-shell {
+      position: relative;
+      width: 100%;
+      padding: 0.2rem 0 0.2rem;
+    }
+
+    .rail-scroll {
+      position: relative;
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      cursor: grab;
+      padding: 0.15rem 0 0.3rem;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-x;
+    }
+
+    .rail-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .rail-scroll.is-dragging {
+      cursor: grabbing;
+      scroll-behavior: auto;
+    }
+
+    .rail {
+      display: flex;
+      align-items: flex-start;
+      gap: clamp(1.25rem, 3.1vw, 3.15rem);
+      width: max-content;
+      margin-inline: auto;
+      padding: 1.25rem 1.1rem 1.15rem;
+    }
+
+    .cover {
+      flex: 0 0 var(--cover-size);
+      width: var(--cover-size);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.48rem;
+      padding: 0;
+      border: 0;
+      color: rgba(103, 56, 68, 0.66);
+      background: transparent;
+      font: inherit;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+      transform: scale(var(--cover-scale, 1));
+      transform-origin: 50% 50%;
+      transition: transform 0.14s ease-out;
+      will-change: transform;
+    }
+
+    .cover-art {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      padding: 0.2rem;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(246, 196, 210, 0.95));
+      box-shadow:
+        0 0.35rem 0.8rem rgba(146, 79, 98, 0.16),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+      transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease;
+    }
+
+    .cover-art img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      background: var(--pink-soft);
+    }
+
+    .cover:hover .cover-art,
+    .cover:focus-visible .cover-art {
+      transform: translateY(-0.35rem) rotate(-1.3deg);
+      box-shadow:
+        0 0.7rem 1.25rem rgba(146, 79, 98, 0.22),
+        0 0 0 0.18rem rgba(255, 255, 255, 0.78);
+    }
+
+    .cover:focus-visible .cover-art {
+      outline: 2px solid var(--rose);
+      outline-offset: 3px;
+    }
+
+    .cover.is-active .cover-art {
+      transform: translateY(-0.3rem) scale(1.035);
+      box-shadow:
+        0 0 0 0.18rem #fff9f7,
+        0 0 0 0.34rem var(--rose),
+        0 0.8rem 1.5rem rgba(146, 79, 98, 0.25);
+    }
+
+    .cover.is-active .cover-art::after {
+      content: "♡";
+      position: absolute;
+      right: -0.2rem;
+      top: -0.2rem;
+      display: grid;
+      place-items: center;
+      width: 1.55rem;
+      height: 1.55rem;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 0.7rem;
+      background: var(--rose);
+      border: 1px solid #fff;
+      box-shadow: 0 0.2rem 0.5rem rgba(146, 79, 98, 0.22);
+    }
+
+    .cover-no {
+      display: block;
+      font-size: 0.68rem;
+      line-height: 1;
+      letter-spacing: 0.14em;
+      font-variant-numeric: tabular-nums;
+      transition: color 0.25s ease;
+    }
+
+    .cover.is-active .cover-no {
+      color: var(--rose-deep);
+      font-weight: 600;
+    }
+
+    .player-zone {
+      flex: 0 0 auto;
+      width: 100%;
+      margin-top: auto;
+      padding-top: clamp(0.2rem, 1.2vh, 0.8rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: appear 1.3s 0.24s ease both;
+    }
+
+    .now-playing {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      min-height: 1.4rem;
+      margin-bottom: 0.1rem;
+      color: rgba(103, 56, 68, 0.76);
+    }
+
+    .now-playing p {
+      margin: 0;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .equalizer {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.16rem;
+      height: 0.85rem;
+      opacity: 0.35;
+      transition: opacity 0.3s ease;
+    }
+
+    .equalizer i {
+      display: block;
+      width: 0.16rem;
+      height: 0.38rem;
+      border-radius: 999px;
+      background: var(--rose);
+      transform-origin: 50% 100%;
+    }
+
+    .now-playing.is-playing .equalizer {
+      opacity: 1;
+    }
+
+    .now-playing.is-playing .equalizer i:nth-child(1) {
+      animation: equalize 0.9s ease-in-out infinite;
+    }
+
+    .now-playing.is-playing .equalizer i:nth-child(2) {
+      animation: equalize 0.7s 0.12s ease-in-out infinite;
+    }
+
+    .now-playing.is-playing .equalizer i:nth-child(3) {
+      animation: equalize 0.82s 0.24s ease-in-out infinite;
+    }
+
+    @keyframes equalize {
+      0%, 100% { transform: scaleY(0.5); }
+      50% { transform: scaleY(1.4); }
+    }
+
+    .player-stage {
+      position: relative;
+      width: var(--player-width);
+      aspect-ratio: 1.18 / 1;
+      flex: 0 0 auto;
+      isolation: isolate;
+    }
+
+    .player-glow {
+      position: absolute;
+      left: 50%;
+      top: 55%;
+      width: 94%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(255, 244, 224, 0.75) 0%, rgba(249, 199, 213, 0.4) 38%, transparent 72%);
+      filter: blur(0.9rem);
+    }
+
+    .deck {
+      position: absolute;
+      inset: 2% 2% 10%;
+      z-index: 1;
+      border-radius: 17% / 22%;
+      background:
+        linear-gradient(155deg, #ffe9ef 0%, #ffc8d8 28%, #f3aac2 66%, #e78fa9 100%);
+      box-shadow:
+        0 1.15rem 1.8rem rgba(145, 72, 93, 0.27),
+        0 0.28rem 0.32rem rgba(255, 255, 255, 0.7) inset,
+        0 -0.55rem 0.9rem rgba(161, 69, 94, 0.24) inset;
+      border: 1px solid rgba(255, 255, 255, 0.62);
+    }
+
+    .deck::before {
+      content: "";
+      position: absolute;
+      inset: 6% 5% 10%;
+      z-index: 0;
+      border-radius: 14% / 19%;
+      background:
+        linear-gradient(150deg, rgba(255, 255, 255, 0.66), rgba(255, 225, 235, 0.36) 45%, rgba(250, 185, 205, 0.32));
+      box-shadow:
+        0 0.12rem 0.25rem rgba(255, 255, 255, 0.8) inset,
+        0 -0.25rem 0.6rem rgba(172, 84, 107, 0.16) inset;
+      pointer-events: none;
+    }
+
+    .deck::after {
+      content: "";
+      position: absolute;
+      left: 4%;
+      right: 4%;
+      bottom: 0;
+      height: 11%;
+      z-index: 0;
+      border-radius: 0 0 40% 40% / 0 0 70% 70%;
+      background: linear-gradient(180deg, rgba(237, 144, 168, 0.35), rgba(203, 105, 131, 0.55));
+      pointer-events: none;
+    }
+
+    .foot {
+      position: absolute;
+      bottom: 5.2%;
+      z-index: 0;
+      width: 13%;
+      height: 7%;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #f9bfd0, #dc87a1);
+      box-shadow: 0 0.28rem 0.4rem rgba(127, 55, 76, 0.28);
+    }
+
+    .foot-left { left: 10%; }
+    .foot-right { right: 10%; }
+
+    .knob {
+      position: absolute;
+      bottom: 8.5%;
+      z-index: 3;
+      width: 5.6%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 30%, #fff8f4 0 20%, #f4c1d0 45%, #c6758d 100%);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow:
+        0 0.16rem 0.3rem rgba(121, 53, 72, 0.24),
+        inset 0 0 0 0.12rem rgba(255, 255, 255, 0.28);
+    }
+
+    .knob::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 22%;
+      width: 0.12rem;
+      height: 28%;
+      transform: translateX(-50%);
+      border-radius: 99px;
+      background: rgba(152, 80, 100, 0.52);
+    }
+
+    .knob-left { left: 8%; }
+    .knob-right { right: 8%; }
+
+    .deck-brand {
+      position: absolute;
+      left: 50%;
+      bottom: 8.1%;
+      z-index: 3;
+      transform: translateX(-50%);
+      color: rgba(147, 76, 96, 0.6);
+      font-family: var(--font-hand);
+      font-size: clamp(0.8rem, 1.35vw, 1.1rem);
+      line-height: 1;
+      letter-spacing: 0.045em;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .platter-position {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      width: 70%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      filter: drop-shadow(0 0.7rem 0.85rem rgba(60, 25, 37, 0.34));
+    }
+
+    .platter {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 50%, transparent 0 32%, rgba(255, 255, 255, 0.09) 32.3% 32.8%, transparent 33%),
+        radial-gradient(circle at 50% 50%, transparent 0 45%, rgba(255, 255, 255, 0.065) 45.3% 45.8%, transparent 46%),
+        repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.07) 0 0.065rem, transparent 0.09rem 0.31rem),
+        conic-gradient(from 215deg at 50% 50%, #1a0f15, #38222e, #1c1118, #482b39, #180e13, #301f29, #1a0f15);
+      box-shadow:
+        0 0 0 0.13rem rgba(255, 244, 247, 0.28),
+        inset 0 0 1.1rem rgba(0, 0, 0, 0.8),
+        inset 0 0 0.18rem rgba(255, 255, 255, 0.2);
+      will-change: transform;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .platter:focus-visible {
+      outline: 2px dashed rgba(255, 245, 250, 0.92);
+      outline-offset: 6px;
+    }
+
+    .platter.is-spinning {
+      animation: record-spin 19s linear infinite;
+    }
+
+    .platter.is-paused {
+      animation-play-state: paused;
+    }
+
+    @keyframes record-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .platter::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: 50%;
+      pointer-events: none;
+      background:
+        linear-gradient(138deg, rgba(255, 255, 255, 0.16) 0%, transparent 25%, transparent 66%, rgba(255, 255, 255, 0.055) 100%),
+        radial-gradient(circle at 50% 50%, transparent 0 35%, rgba(255, 255, 255, 0.045) 64%, transparent 65%);
+      mix-blend-mode: screen;
+    }
+
+    .album-window {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 56%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #f3cbd4;
+      border: 0.16rem solid rgba(255, 245, 241, 0.42);
+      box-shadow:
+        0 0 0 0.12rem rgba(20, 8, 12, 0.72),
+        0 0.25rem 0.5rem rgba(0, 0, 0, 0.3);
+    }
+
+    .record-cover {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      opacity: 0;
+      transform: scale(1.015);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      z-index: 1;
+      -webkit-user-drag: none;
+      user-drag: none;
+    }
+
+    .platter.has-cover .record-cover {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .album-placeholder {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.18rem;
+      color: rgba(255, 246, 239, 0.9);
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 50%, #f8d7df 0 14%, #ba7687 14.5% 27%, transparent 27.5%),
+        repeating-radial-gradient(circle at 50% 50%, #6c3b48 0 0.1rem, #7c4858 0.12rem 0.22rem, #5c303d 0.24rem 0.36rem);
+      transition: opacity 0.45s ease;
+    }
+
+    .album-placeholder::before {
+      content: "♡";
+      display: grid;
+      place-items: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      margin-bottom: 0.18rem;
+      border-radius: 50%;
+      color: var(--rose);
+      font-size: 0.9rem;
+      background: #fff5f0;
+      box-shadow: 0 0.2rem 0.5rem rgba(45, 18, 25, 0.24);
+    }
+
+    .album-placeholder span {
+      font-size: clamp(0.38rem, 0.6vw, 0.48rem);
+      letter-spacing: 0.13em;
+      line-height: 1.4;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .platter.has-cover .album-placeholder {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .center-pin {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 5.8%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fffdf7 0 25%, #f3d7d4 48%, #b37d88 100%);
+      border: 0.08rem solid rgba(126, 75, 86, 0.42);
+      box-shadow: 0 0.1rem 0.2rem rgba(55, 20, 30, 0.28);
+      pointer-events: none;
+    }
+
+    .center-pin::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 32%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: var(--rose-deep);
+      box-shadow: inset 0 0.05rem 0.1rem rgba(55, 20, 30, 0.4);
+    }
+
+    .tonearm {
+      position: absolute;
+      right: 5%;
+      top: 9%;
+      width: 43%;
+      height: 27%;
+      z-index: 4;
+      transform: rotate(-18deg);
+      transform-origin: 92% 12%;
+      pointer-events: none;
+    }
+
+    .arm-base {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 16%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 36% 30%, #fff9f5 0 18%, #d9c1c7 38%, #9d8791 65%, #6f5c65 100%);
+      border: 1px solid rgba(255, 255, 255, 0.52);
+      box-shadow:
+        0 0.16rem 0.25rem rgba(60, 27, 37, 0.32),
+        inset 0 0 0 0.1rem rgba(255, 255, 255, 0.18);
+    }
+
+    .arm-base::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 38%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: #7d6972;
+      box-shadow: inset 0 0.05rem 0.08rem rgba(35, 20, 25, 0.5);
+    }
+
+    .arm-bar {
+      position: absolute;
+      right: 8%;
+      top: 12%;
+      width: 84%;
+      height: 7%;
+      border-radius: 999px;
+      background:
+        linear-gradient(180deg, #f5e5ea 0%, #cbb7c0 38%, #8d7a83 70%, #aa969e 100%);
+      box-shadow:
+        0 0.08rem 0.12rem rgba(54, 28, 36, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    .arm-head {
+      position: absolute;
+      left: 0;
+      top: 5%;
+      width: 14%;
+      height: 20%;
+      border-radius: 0.22rem 0.1rem 0.28rem 0.1rem;
+      background: linear-gradient(145deg, #ffe7ee, #e6a5bb 52%, #b9758d);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow:
+        0 0.12rem 0.2rem rgba(53, 25, 34, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transform: rotate(-8deg);
+    }
+
+    .arm-head::after {
+      content: "";
+      position: absolute;
+      left: 28%;
+      bottom: -0.18rem;
+      width: 36%;
+      height: 0.3rem;
+      border-radius: 0 0 0.15rem 0.15rem;
+      background: #b47f8d;
+      box-shadow: 0 0.08rem 0.1rem rgba(47, 20, 28, 0.25);
+    }
+
+    .next-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      min-width: min(18rem, 84vw);
+      margin-top: clamp(0.75rem, 1.9vh, 1.2rem);
+      padding: 0.82rem 1.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 999px;
+      color: #fffaf8;
+      background:
+        linear-gradient(135deg, #eaa7b9 0%, #d989a0 54%, #c97990 100%);
+      box-shadow:
+        0 0.7rem 1.4rem rgba(164, 88, 108, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      font-family: var(--font-serif);
+      font-size: clamp(0.78rem, 1.1vw, 0.92rem);
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+    }
+
+    .next-btn .next-arrow {
+      display: grid;
+      place-items: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 50%;
+      color: var(--rose-deep);
+      background: rgba(255, 250, 247, 0.86);
+      font-size: 0.82rem;
+      line-height: 1;
+    }
+
+    .next-btn:hover,
+    .next-btn:focus-visible {
+      transform: translateY(-0.16rem);
+      filter: brightness(1.03);
+      box-shadow:
+        0 0.95rem 1.75rem rgba(164, 88, 108, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      outline: none;
+    }
+
+    .next-btn:focus-visible {
+      outline: 2px solid var(--rose-deep);
+      outline-offset: 3px;
+    }
+
+    .player-tip {
+      margin: 0.75rem 0 0.15rem;
+      color: rgba(148, 88, 107, 0.7);
+      font-family: var(--font-hand);
+      font-size: clamp(0.85rem, 1.15vw, 1.02rem);
+      line-height: 1.6;
+      letter-spacing: 0.04em;
+      text-align: center;
+    }
+
+    .footer-note {
+      margin: 0.6rem 0 0;
+      color: rgba(148, 91, 107, 0.64);
+      font-family: var(--font-hand);
+      font-size: clamp(1rem, 1.6vw, 1.3rem);
+      line-height: 1;
+      letter-spacing: 0.04em;
+    }
+
+    .audio-error {
+      color: var(--rose-deep) !important;
+    }
+
+    @media (max-width: 700px) {
+      :root {
+        --cover-size: clamp(4.45rem, 21vw, 5.8rem);
+        --player-width: min(92vw, 25rem);
+      }
+
+      .page {
+        padding: 1rem 0.5rem 1.2rem;
+      }
+
+      .hero {
+        padding: 0 0.6rem;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 9.8vw, 3rem);
+        letter-spacing: 0.08em;
+      }
+
+      .kicker {
+        font-size: clamp(1.35rem, 6.8vw, 1.8rem);
+      }
+
+      .hero-sub {
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+      }
+
+      .gallery {
+        margin-top: 0.4rem;
+      }
+
+      .gallery-head {
+        gap: 0.5rem;
+        margin-bottom: 0.35rem;
+      }
+
+      .gallery-head .gallery-note {
+        display: none;
+      }
+
+      .rail {
+        padding-inline: 0.8rem;
+        gap: 0.7rem;
+      }
+
+      .player-zone {
+        padding-top: 0.15rem;
+      }
+
+      .now-playing p {
+        font-size: 0.62rem;
+        letter-spacing: 0.09em;
+      }
+
+      .next-btn {
+        margin-top: 0.55rem;
+        min-width: min(17.5rem, 86vw);
+        padding: 0.75rem 1.4rem;
+      }
+
+      .footer-note {
+        margin-top: 0.35rem;
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-height: 920px) and (min-width: 701px) {
+      :root {
+        --player-width: min(40vw, 43vh, 32rem);
+        --cover-size: clamp(4.6rem, 6.6vw, 6.1rem);
+      }
+
+      .page {
+        padding-top: 0.75rem;
+        padding-bottom: 0.9rem;
+      }
+
+      h1 {
+        font-size: clamp(2.1rem, 4vw, 3.1rem);
+        margin: 0.2rem 0 0.28rem;
+      }
+
+      .kicker {
+        font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+      }
+
+      .hero-sub {
+        font-size: 0.8rem;
+      }
+
+      .gallery {
+        margin-top: 0.35rem;
+      }
+
+      .gallery-head {
+        margin-bottom: 0.3rem;
+      }
+
+      .player-zone {
+        padding-top: 0.1rem;
+      }
+
+      .next-btn {
+        margin-top: 0.55rem;
+      }
+
+      .footer-note {
+        margin-top: 0.3rem;
+      }
+    }
+
+    @media (max-height: 760px) and (min-width: 701px) {
+      :root {
+        --player-width: min(40vw, 45vh, 32rem);
+        --cover-size: clamp(4.5rem, 6.5vw, 5.8rem);
+      }
+
+      .page {
+        padding-top: 0.7rem;
+        padding-bottom: 0.8rem;
+      }
+
+      h1 {
+        font-size: clamp(2.1rem, 4vw, 3.2rem);
+        margin-bottom: 0.25rem;
+      }
+
+      .kicker {
+        font-size: 1.55rem;
+      }
+
+      .gallery {
+        margin-top: 0.25rem;
+      }
+
+      .gallery-head {
+        margin-bottom: 0.2rem;
+      }
+
+      .player-zone {
+        padding-top: 0;
+      }
+
+      .next-btn {
+        margin-top: 0.45rem;
+        padding: 0.65rem 1.5rem;
+      }
+
+      .footer-note {
+        margin-top: 0.25rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero,
+      .gallery,
+      .player-zone {
+        animation: none;
+      }
+
+      .record.is-spinning {
+        animation-duration: 60s;
+      }
+
+      .floaties span {
+        animation: none;
+      }
+
+      .cover-art,
+      .next-btn {
+        transition-duration: 0.01s;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lace-edge" aria-hidden="true"></div>
+  <div class="floaties" aria-hidden="true">
+    <span>♡</span>
+    <span>✿</span>
+    <span>♡</span>
+    <span>❀</span>
+  </div>
+
+  <main class="page">
+    <header class="hero">
+      <div class="hero-mark" aria-hidden="true"><i>for you · side a</i></div>
+      <p class="kicker">La Vie En Rose · Private Vinyl</p>
+      <h1>专属复古唱片机</h1>
+      <p class="hero-sub">
+        挑一张喜欢的封面<span class="tiny-heart">♡</span>让唱片慢慢转起来
+      </p>
+    </header>
+
+    <section class="gallery" aria-labelledby="galleryTitle">
+      <div class="gallery-head">
+        <span class="gallery-ornament" aria-hidden="true">✿</span>
+        <h2 id="galleryTitle">封面长廊</h2>
+        <span class="gallery-note">pick a cover · drag to browse</span>
+        <span class="gallery-ornament" aria-hidden="true">✿</span>
+      </div>
+
+      <div class="rail-shell">
+        <div class="rail-scroll" id="railScroll" tabindex="0" aria-label="横向封面列表，可拖动或滚动查看">
+          <div class="rail" id="coverRail"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="player-zone" aria-label="唱片机播放区">
+      <div class="now-playing" id="nowPlaying" aria-live="polite">
+        <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i></span>
+        <p id="nowText">尚未播放 · 选一张封面</p>
+      </div>
+
+      <div class="player-stage">
+        <div class="player-glow" aria-hidden="true"></div>
+
+        <div class="deck">
+          <span class="foot foot-left" aria-hidden="true"></span>
+          <span class="foot foot-right" aria-hidden="true"></span>
+
+          <div class="platter-position">
+            <div
+              class="platter"
+              id="record"
+              role="button"
+              tabindex="0"
+              aria-label="轻点唱片播放或暂停"
+            >
+              <div class="album-window">
+                <img class="record-cover" id="recordCover" alt="" draggable="false" />
+                <div class="album-placeholder">
+                  <span>♡</span>
+                  <span>pick a cover</span>
+                </div>
+              </div>
+              <span class="center-pin" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="tonearm" aria-hidden="true">
+            <span class="arm-base"></span>
+            <span class="arm-bar"></span>
+            <span class="arm-head"></span>
+          </div>
+
+          <span class="knob knob-left" aria-hidden="true"></span>
+          <span class="knob knob-right" aria-hidden="true"></span>
+          <span class="deck-brand" aria-hidden="true">vinyl for you ♡</span>
+        </div>
+      </div>
+
+      <p class="player-tip">轻点唱片，可以播放 / 暂停 ♡</p>
+
+      <a class="next-btn" href="page7.html">
+        <span>听完了，去下一站</span>
+        <span class="next-arrow" aria-hidden="true">→</span>
+      </a>
+      <p class="footer-note">for you, always ♡</p>
+    </section>
+  </main>
+
+  <audio id="audio" preload="none"></audio>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const tracks = ["0000", "1111", "2222", "3333", "4444", "5555", "6666", "7777", "8888", "9999"];
+
+      const railScroll = document.getElementById("railScroll");
+      const coverRail = document.getElementById("coverRail");
+      const audio = document.getElementById("audio");
+      const record = document.getElementById("record");
+      const recordCover = document.getElementById("recordCover");
+      const nowPlaying = document.getElementById("nowPlaying");
+      const nowText = document.getElementById("nowText");
+
+      let activeId = null;
+      let activeLabel = "";
+      let playToken = 0;
+      let suppressClick = false;
+      let dragState = null;
+      let covers = [];
+      let scaleFrame = 0;
+
+      function padTrack(index) {
+        return String(index + 1).padStart(2, "0");
+      }
+
+      function renderCovers() {
+        const fragment = document.createDocumentFragment();
+
+        tracks.forEach((id, index) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "cover";
+          button.dataset.id = id;
+          button.setAttribute("aria-pressed", "false");
+          button.setAttribute("aria-label", `播放第 ${index + 1} 首，编号 ${id}`);
+
+          const art = document.createElement("span");
+          art.className = "cover-art";
+
+          const image = document.createElement("img");
+          image.src = `${id}.jpg`;
+          image.alt = `专辑封面 ${id}`;
+          image.loading = "eager";
+          image.decoding = "async";
+          image.draggable = false;
+
+          const label = document.createElement("span");
+          label.className = "cover-no";
+          label.textContent = `No. ${padTrack(index)}`;
+
+          art.appendChild(image);
+          button.appendChild(art);
+          button.appendChild(label);
+          fragment.appendChild(button);
+        });
+
+        coverRail.appendChild(fragment);
+      }
+
+      function setActiveCover(id) {
+        coverRail.querySelectorAll(".cover").forEach((cover) => {
+          const isActive = cover.dataset.id === id;
+          cover.classList.toggle("is-active", isActive);
+          cover.setAttribute("aria-pressed", isActive ? "true" : "false");
+        });
+      }
+
+      function updateCoverScales() {
+        if (!covers.length || !railScroll.clientWidth) return;
+
+        const viewportCenter = railScroll.scrollLeft + railScroll.clientWidth / 2;
+        const falloff = railScroll.clientWidth * 0.56;
+
+        covers.forEach((cover) => {
+          const coverCenter = cover.offsetLeft + cover.offsetWidth / 2;
+          const distance = Math.min(1, Math.abs(coverCenter - viewportCenter) / falloff);
+          const eased = distance * distance * (3 - 2 * distance);
+          const scale = 1.22 - 0.42 * eased;
+          cover.style.setProperty("--cover-scale", scale.toFixed(3));
+        });
+      }
+
+      function scheduleCoverScales() {
+        if (scaleFrame) return;
+        scaleFrame = window.requestAnimationFrame(() => {
+          scaleFrame = 0;
+          updateCoverScales();
+        });
+      }
+
+      function centerCoverInRail(button) {
+        if (!button) return;
+        const targetCenter = button.offsetLeft + button.offsetWidth / 2;
+        const scrollTarget = targetCenter - railScroll.clientWidth / 2;
+        const maxScroll = Math.max(0, railScroll.scrollWidth - railScroll.clientWidth);
+        railScroll.scrollTo({
+          left: Math.min(maxScroll, Math.max(0, scrollTarget)),
+          behavior: "smooth",
+        });
+      }
+
+      function handlePlaybackError() {
+        nowText.textContent = "这张唱片暂时放不出来，换一张试试";
+        nowText.classList.add("audio-error");
+        nowPlaying.classList.remove("is-playing");
+        record.classList.remove("is-spinning", "is-paused");
+      }
+
+      function selectTrack(id, button) {
+        const index = tracks.indexOf(id);
+        if (index === -1) return;
+
+        const isSame = activeId === id;
+        activeId = id;
+        activeLabel = `Side A · No. ${padTrack(index)} · ${id}`;
+
+        setActiveCover(id);
+        centerCoverInRail(button);
+
+        if (recordCover.getAttribute("src") !== `${id}.jpg`) {
+          recordCover.src = `${id}.jpg`;
+        }
+        recordCover.alt = `专辑封面 ${id}`;
+        record.classList.add("has-cover");
+        record.classList.remove("is-paused");
+        nowText.classList.remove("audio-error");
+        nowText.textContent = activeLabel;
+        nowPlaying.classList.add("is-playing");
+        record.classList.add("is-spinning");
+
+        if (isSame && !audio.paused) {
+          return;
+        }
+
+        if (isSame) {
+          audio.currentTime = 0;
+          const samePlay = audio.play();
+          if (samePlay) {
+            samePlay.catch(handlePlaybackError);
+          }
+          return;
+        }
+
+        const token = ++playToken;
+        audio.pause();
+        audio.src = `${id}.mp3`;
+        audio.load();
+
+        const playPromise = audio.play();
+        if (playPromise) {
+          playPromise.catch(() => {
+            if (token === playToken) {
+              handlePlaybackError();
+            }
+          });
+        }
+      }
+
+      function getCenteredCover() {
+        if (!covers.length) return null;
+        const viewportCenter = railScroll.scrollLeft + railScroll.clientWidth / 2;
+        let best = null;
+        let bestDistance = Infinity;
+
+        covers.forEach((cover) => {
+          const coverCenter = cover.offsetLeft + cover.offsetWidth / 2;
+          const distance = Math.abs(coverCenter - viewportCenter);
+          if (distance < bestDistance) {
+            bestDistance = distance;
+            best = cover;
+          }
+        });
+
+        return best;
+      }
+
+      function toggleRecordPlayback() {
+        if (!activeId) {
+          const target = getCenteredCover();
+          if (target) selectTrack(target.dataset.id, target);
+          return;
+        }
+
+        if (audio.paused) {
+          record.classList.remove("is-paused", "is-spinning");
+          if (audio.ended) audio.currentTime = 0;
+          nowText.classList.remove("audio-error");
+          nowText.textContent = activeLabel;
+          nowPlaying.classList.add("is-playing");
+          record.classList.add("is-spinning");
+
+          const playPromise = audio.play();
+          if (playPromise) playPromise.catch(handlePlaybackError);
+          return;
+        }
+
+        audio.pause();
+        record.classList.add("is-spinning", "is-paused");
+        nowPlaying.classList.remove("is-playing");
+        nowText.classList.remove("audio-error");
+        nowText.textContent = "已暂停 · 轻点唱片继续";
+      }
+
+      record.addEventListener("click", toggleRecordPlayback);
+      record.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        toggleRecordPlayback();
+      });
+
+      coverRail.addEventListener("click", (event) => {
+        if (suppressClick) return;
+        const button = event.target.closest(".cover");
+        if (!button) return;
+        selectTrack(button.dataset.id, button);
+      });
+
+      audio.addEventListener("play", () => {
+        record.classList.remove("is-paused");
+        record.classList.add("is-spinning");
+        nowPlaying.classList.add("is-playing");
+      });
+
+      audio.addEventListener("ended", () => {
+        record.classList.remove("is-spinning", "is-paused");
+        nowPlaying.classList.remove("is-playing");
+        nowText.textContent = "这一面放完了 · 轻点唱片重放";
+      });
+
+      audio.addEventListener("error", handlePlaybackError);
+
+      railScroll.addEventListener("pointerdown", (event) => {
+        if (event.pointerType !== "mouse" || event.button !== 0) return;
+        dragState = {
+          startX: event.clientX,
+          startScroll: railScroll.scrollLeft,
+          moved: false,
+        };
+        railScroll.classList.add("is-dragging");
+      });
+
+      window.addEventListener("pointermove", (event) => {
+        if (!dragState) return;
+        const distance = event.clientX - dragState.startX;
+        if (Math.abs(distance) > 4) {
+          dragState.moved = true;
+          suppressClick = true;
+        }
+        railScroll.scrollLeft = dragState.startScroll - distance;
+      });
+
+      function endDrag() {
+        if (!dragState) return;
+        railScroll.classList.remove("is-dragging");
+        dragState = null;
+        window.setTimeout(() => {
+          suppressClick = false;
+        }, 0);
+      }
+
+      window.addEventListener("pointerup", endDrag);
+      window.addEventListener("pointercancel", endDrag);
+
+      railScroll.addEventListener("scroll", scheduleCoverScales, { passive: true });
+      window.addEventListener("resize", scheduleCoverScales);
+
+      railScroll.addEventListener(
+        "wheel",
+        (event) => {
+          if (railScroll.scrollWidth <= railScroll.clientWidth) return;
+          if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+          event.preventDefault();
+          railScroll.scrollLeft += event.deltaY;
+        },
+        { passive: false }
+      );
+
+      railScroll.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        const direction = event.key === "ArrowRight" ? 1 : -1;
+        railScroll.scrollBy({ left: direction * 180, behavior: "smooth" });
+      });
+
+      renderCovers();
+      covers = Array.from(coverRail.querySelectorAll(".cover"));
+
+      window.requestAnimationFrame(() => {
+        const maxScroll = Math.max(0, railScroll.scrollWidth - railScroll.clientWidth);
+        railScroll.scrollLeft = maxScroll / 2;
+        updateCoverScales();
+      });
+
+      window.addEventListener("load", scheduleCoverScales, { once: true });
+    })();
+  </script>
+</body>
+</html>
